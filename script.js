@@ -1,10 +1,27 @@
 let leftOperand = "";
 let rightOperand = "";
 let operator = "";
-let displayText = "";
+let displayText = "0";
 
-window.addEventListener("keypress", event => {
-    // event.preventDefault();
+document.addEventListener("keydown", event => {
+
+    const key = event.key;
+
+    if ("0" <= key && key <= "9" || key === ".") {
+        handleNumberInput(key);
+        event.preventDefault();
+    } else if ("+-/*%p".includes(key)) {
+        handleOperatorInput(key);
+        event.preventDefault();
+    } else if (key === "=" || key === "Enter") {
+        operate();
+        event.preventDefault();
+    } else if (key === "Escape") {
+        clearCalculator();
+        event.preventDefault();
+    }
+
+    updateDisplay();
 });
 
 const displayTextInput = document.querySelector(".display-text");
@@ -52,7 +69,7 @@ function handleOperatorInput(text) {
         leftOperand = displayText;
     }
 
-    if (text === "±") {
+    if (text === "±" || text === "p") {
         if (operator) {
             if (rightOperand[0] === "-") {
                 rightOperand = rightOperand.slice(1);
@@ -104,12 +121,14 @@ function handleOperatorInput(text) {
             operator = "+";
             break;
         case "–":
+        case "-":
             operator = "-";
             break;
         case "/":
             operator = "/";
             break;
         case "×":
+        case "*":
             operator = "*";
             break;
     }
