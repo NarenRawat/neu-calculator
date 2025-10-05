@@ -7,6 +7,9 @@ window.addEventListener("keypress", event => {
     // event.preventDefault();
 });
 
+const displayTextInput = document.querySelector(".display-text");
+displayTextInput.value = "0";
+
 const buttons = document.querySelector(".buttons");
 buttons.addEventListener("click", event => {
     const target = event.target;
@@ -30,10 +33,8 @@ buttons.addEventListener("click", event => {
 });
 
 function updateDisplay() {
-    const displayTextDiv = document.querySelector(".display-text");
-    // displayTextDiv.textContent = displayText;
-    displayTextDiv.value = displayText;
-    displayTextDiv.scrollLeft = displayTextDiv.scrollWidth;
+    displayTextInput.value = displayText;
+    displayTextInput.scrollLeft = displayTextInput.scrollWidth;
 }
 
 function handleNumberInput(text) {
